@@ -25,3 +25,9 @@ export {
 export { default as EChartWidget } from './charts/EChartWidget.jsx';
 export { CHART_TYPES } from './charts/builders.js';
 export { default as useECharts } from './charts/useECharts.js';
+
+// Data views
+export { default as DataTable } from './data-views/DataTable.jsx';
+export { default as CardGrid } from './data-views/CardGrid.jsx';
+export { default as ActivityTimeline } from './data-views/ActivityTimeline.jsx';
+export { default as ListView } from './data-views/ListView.jsx';

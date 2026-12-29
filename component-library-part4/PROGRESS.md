@@ -8,7 +8,7 @@ Branch: `feat/aadharshini-component-library` (based on `feat/api-integration`, c
 | 1 | Folders, CSS variables, registry, install echarts | Done |
 | 2 | Supporting UI (7) and KPI cards (8) | Done |
 | 3 | `<EChartWidget />` and 13 chart types | Done |
-| 4 | Data table, card grid, timeline, list | Pending |
+| 4 | Data table, card grid, timeline, list | Done |
 | 5 | Dynamic form | Pending |
 | 6 | Component gallery and 4 mock datasets | Pending |
 | 7 | Cleanup, responsiveness, README.md | Pending |
@@ -21,7 +21,9 @@ Branch: `feat/aadharshini-component-library` (based on `feat/api-integration`, c
   `KpiShell.jsx`, `format.js`, `kpi.css`
 - Part 2 `charts/`: `useECharts.js`
 - Part 3 `charts/`: `EChartWidget.jsx`, `builders.js`, `charts.css`; `useECharts.js` gained an `onClick` argument
-- `.gitkeep` still in `data-views/ forms/ gallery/ mocks/`
+- `.gitkeep` still in `forms/ gallery/ mocks/`
+- Part 4 `data-views/`: `DataTable.jsx`, `CardGrid.jsx`, `ActivityTimeline.jsx`, `ListView.jsx`,
+  `ViewShell.jsx`, `formatters.jsx`, `data-views.css`
 - Shared files changed: `frontend/package.json`, `frontend/package-lock.json` (echarts ^6.1.0, Part 1 only)
 
 ## Grid unit
@@ -70,6 +72,16 @@ Suggested row height is 80px. The team can change these.
 - Form: `config = { title, layout, columns, submitLabel, fields: [...] }`; `data` = initial values; `onSubmit(values)`.
 - Form `variants` in the registry are the values of `config.layout`.
 - UI: badge `data = { status, label }`; banner `data = { title, message }`; tabs `data = [{ id, label, badge }]`.
+
+## Part 4 decisions
+- `configChange` is sent for column show/hide, rename, reorder and sort (`config.sort = { key, direction }`).
+  Search, filters and page are temporary and are not sent.
+- Row actions: `config.rowActions`; if missing, the actions that have a callback. Delete has no confirm step,
+  so the platform must confirm.
+- Column options: `currency` (default `INR`), `max` (progress, default 100), `linkLabel`.
+- Badge and boolean filters are dropdowns, other filters are text. Hidden columns are not searched or filtered.
+- Views: a title is clickable only with `onView` or `config.clickable`. Timeline `config.order`: `desc` (default) or `asc`.
+- Safe links: `http`, `https`, `mailto`, `tel`, relative. Images also allow `blob` and `data:image/`.
 
 ## Watch out in later parts
 - `frontend/src/index.css` and `components.css` style bare `input`, `select`, `textarea`, `label`, `table`, `th`, `td`

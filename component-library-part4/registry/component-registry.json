@@ -949,6 +949,7 @@
         "pageSize",
         "searchable",
         "rowActions",
+        "sort",
         "variant"
       ],
       "exampleConfig": {
@@ -986,7 +987,11 @@
           "edit",
           "delete"
         ],
-        "variant": "standard"
+        "variant": "standard",
+        "sort": {
+          "key": "amount",
+          "direction": "desc"
+        }
       }
     },
     {
@@ -996,6 +1001,7 @@
       "description": "Pick for records that are easier to scan as cards, especially with images, such as products.",
       "supportedDataTypes": [
         "string",
+        "number",
         "date",
         "url"
       ],
@@ -1024,7 +1030,8 @@
       "configurableProperties": [
         "title",
         "fields",
-        "variant"
+        "variant",
+        "clickable"
       ],
       "exampleConfig": {
         "title": "Products",
@@ -1044,6 +1051,7 @@
       "description": "Pick for events in time order, such as delivery updates or stock movements.",
       "supportedDataTypes": [
         "string",
+        "number",
         "date",
         "url"
       ],
@@ -1072,7 +1080,9 @@
       "configurableProperties": [
         "title",
         "fields",
-        "variant"
+        "variant",
+        "clickable",
+        "order"
       ],
       "exampleConfig": {
         "title": "Delivery Updates",
@@ -1082,7 +1092,8 @@
           "date": "time",
           "badge": "status"
         },
-        "variant": "default"
+        "variant": "default",
+        "order": "desc"
       }
     },
     {
@@ -1092,6 +1103,7 @@
       "description": "Pick for a short, simple list of records in a narrow space.",
       "supportedDataTypes": [
         "string",
+        "number",
         "date",
         "url"
       ],
@@ -1120,7 +1132,8 @@
       "configurableProperties": [
         "title",
         "fields",
-        "variant"
+        "variant",
+        "clickable"
       ],
       "exampleConfig": {
         "title": "Departments",
