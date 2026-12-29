@@ -31,3 +31,6 @@ export { default as DataTable } from './data-views/DataTable.jsx';
 export { default as CardGrid } from './data-views/CardGrid.jsx';
 export { default as ActivityTimeline } from './data-views/ActivityTimeline.jsx';
 export { default as ListView } from './data-views/ListView.jsx';
+
+// Forms
+export { default as DynamicForm } from './forms/DynamicForm.jsx';

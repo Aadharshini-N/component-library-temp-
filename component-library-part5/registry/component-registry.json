@@ -1161,8 +1161,8 @@
       "requiredDataFields": [],
       "optionalDataFields": [],
       "variants": [
-        "single-column",
-        "multi-column",
+        "single",
+        "multi",
         "modal",
         "drawer"
       ],
@@ -1179,11 +1179,14 @@
         "layout",
         "columns",
         "submitLabel",
-        "fields"
+        "fields",
+        "disabled",
+        "currency",
+        "open"
       ],
       "exampleConfig": {
         "title": "Add Student",
-        "layout": "multi-column",
+        "layout": "multi",
         "columns": 2,
         "submitLabel": "Save",
         "fields": [
