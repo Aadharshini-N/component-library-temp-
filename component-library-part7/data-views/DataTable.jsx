@@ -12,8 +12,9 @@ const NOT_SEARCHABLE = ['image', 'avatar', 'actions'];
 
 export default function DataTable({ config = {}, data, loading, error, onAction, onView, onEdit, onDelete, theme }) {
   const id = useId();
-  const configKey = JSON.stringify([config.columns ?? [], config.sort ?? null]);
-  const fromConfig = { key: configKey, columns: config.columns ?? [], sort: config.sort ?? null };
+  const configured = Array.isArray(config.columns) ? config.columns.filter((c) => c?.key) : [];
+  const configKey = JSON.stringify([configured, config.sort ?? null]);
+  const fromConfig = { key: configKey, columns: configured, sort: config.sort ?? null };
   const [saved, setSaved] = useState(fromConfig);
   const [search, setSearch] = useState('');
   const [filters, setFilters] = useState({});

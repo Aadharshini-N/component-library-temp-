@@ -30,6 +30,11 @@ class PreviewBoundary extends Component {
     return { message: error.message };
   }
 
+  // Try again after the config or state changes. Remounting here would reset the component.
+  componentDidUpdate(previous) {
+    if (this.state.message && previous.resetKey !== this.props.resetKey) this.setState({ message: null });
+  }
+
   render() {
     if (!this.state.message) return this.props.children;
     return <p className="cl-gallery__invalid" role="alert">This config cannot be drawn: {this.state.message}</p>;
@@ -112,7 +117,7 @@ function Preview({ entry, mock, theme, size }) {
 
       <div className="cl-gallery__stage">
         <div className="cl-gallery__frame" style={{ width: SIZES[size], height: rows * ROW_HEIGHT }}>
-          <PreviewBoundary key={JSON.stringify(config) + state}>
+          <PreviewBoundary resetKey={JSON.stringify(config) + state}>
             <Target
               config={overlay ? { ...shown.config, open } : shown.config}
               data={shown.data}

@@ -19,7 +19,7 @@ import SectionContainer from '../ui/SectionContainer.jsx';
 // SectionContainer draws its children, so the sample rows are turned into a short list.
 function SectionDemo({ data, ...props }) {
   const children = Array.isArray(data) && data.length
-    ? data.map((row) => createElement('p', { key: row.id }, row.name))
+    ? data.filter(Boolean).map((row, i) => createElement('p', { key: row.id ?? i }, row.name))
     : null;
   return createElement(SectionContainer, props, children);
 }

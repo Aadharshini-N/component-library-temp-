@@ -353,7 +353,7 @@ function gauge(data, config) {
           splitLine: { show: false },
           axisLabel: { color: colors.muted, distance: 22, formatter: (v) => formatNumber(Math.round(v)) },
           detail: {
-            offsetCenter: [0, progress ? 0 : '55%'],
+            offsetCenter: [0, progress ? 0 : '72%'],
             color: colors.text,
             fontSize: 22,
             fontWeight: 700,

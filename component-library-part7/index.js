@@ -23,6 +23,8 @@ export {
 
 // Charts
 export { default as EChartWidget } from './charts/EChartWidget.jsx';
+// The task brief calls this widget ChartWidget, so both names work.
+export { default as ChartWidget } from './charts/EChartWidget.jsx';
 export { CHART_TYPES } from './charts/builders.js';
 export { default as useECharts } from './charts/useECharts.js';
 

@@ -18,7 +18,7 @@ export default function Tabs({ config = {}, data, loading, error, onAction, them
   if (loading) return <LoadingSkeleton theme={theme} config={{ lines: 1 }} />;
   if (error) return <ErrorState error={error} onAction={onAction} theme={theme} config={{ variant: 'compact' }} />;
 
-  const tabs = Array.isArray(data) ? data : [];
+  const tabs = Array.isArray(data) ? data.filter((t) => t && typeof t === 'object' && t.id !== undefined) : [];
   if (tabs.length === 0) return <EmptyState theme={theme} config={{ title: 'No tabs', variant: 'compact' }} />;
 
   const wanted = selected ?? config.activeId;

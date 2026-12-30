@@ -11,7 +11,7 @@ Branch: `feat/aadharshini-component-library` (based on `feat/api-integration`, c
 | 4 | Data table, card grid, timeline, list | Done |
 | 5 | Dynamic form | Done |
 | 6 | Component gallery and 4 mock datasets | Done |
-| 7 | Cleanup, responsiveness, README.md | Pending |
+| 7 | Cleanup, responsiveness, README.md | Done |
 
 ## Files created
 - Part 1: `index.js`, `PROGRESS.md`, `registry/component-registry.json` (33 entries), `styles/variables.css`
@@ -106,7 +106,14 @@ Suggested row height is 80px. The team can change these.
   a few pixels in the Small size.
 - `index.js` also exports `ComponentGallery`, `COMPONENTS` and `MOCKS`.
 
-## Watch out in later parts
+## Part 7
+- Added `README.md` and a `ChartWidget` alias (the brief uses that name).
+- Fixed: Tabs crashed on `null` items; table crashed if `columns` was not a list; gauge chart value
+  crowded its 0 and max labels in small boxes.
+- Fixed: the gallery remounted the preview on each config change, which closed the table's column panel.
+- Checked at 320, 768 and 1280px in both themes with two copies of every component.
+
+## Watch out
 - `frontend/src/index.css` and `components.css` style bare `input`, `select`, `textarea`, `label`, `table`, `th`, `td`
   and reset `*`. These reach into library components. Set those styles again with `.cl-*` classes,
   and test the light theme inside the real app.
